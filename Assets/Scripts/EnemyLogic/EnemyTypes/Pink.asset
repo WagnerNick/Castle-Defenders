@@ -16,6 +16,6 @@ MonoBehaviour:
   color: {r: 1, g: 0.28, b: 0.63, a: 1}
   health: 1
   speed: 1
-  damage: 1
-  scale: 1
+  damage: 5
+  scale: 0.65
   diesInto: {fileID: 11400000, guid: eb2a81eb3de833442be81fe5bbc70c2d, type: 2}

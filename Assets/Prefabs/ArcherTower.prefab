@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8315407142132306906}
   - component: {fileID: 2789176689169354979}
   - component: {fileID: 905100671855400459}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,7 +124,7 @@ GameObject:
   - component: {fileID: 5478284445468926642}
   - component: {fileID: 5887268415338666833}
   - component: {fileID: 8929184947944675099}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ArcherTower
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -296,7 +296,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6497720042203147184}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -330,7 +330,7 @@ GameObject:
   - component: {fileID: 3684941498716024467}
   - component: {fileID: 4272633552337749672}
   - component: {fileID: 4132926867621912152}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}

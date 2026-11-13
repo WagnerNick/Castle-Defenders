@@ -17,5 +17,5 @@ MonoBehaviour:
   health: 1
   speed: 1
   damage: 1
-  scale: 1
+  scale: 0.65
   diesInto: {fileID: 0}
