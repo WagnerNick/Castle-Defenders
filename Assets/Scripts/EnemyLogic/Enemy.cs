@@ -36,6 +36,7 @@ public class Enemy : MonoBehaviour
         if (GameManager.Instance.gameIsEnded)
         {
             EnemyPool.Instance.ReturnToPool(this);
+            return;
         }
         if (target <= path.cell.Count - 1)
         {

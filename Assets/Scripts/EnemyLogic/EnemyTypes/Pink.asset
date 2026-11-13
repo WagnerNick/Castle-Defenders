@@ -11,9 +11,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bc972d60ff636564db49195159527c1c, type: 3}
   m_Name: Pink
-  m_EditorClassIdentifier: Assembly-CSharp::BalloonTypeSO
-  enemyName: Red
-  color: {r: 1, g: 0, b: 0, a: 1}
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTypeSO
+  enemyName: Pink
+  color: {r: 1, g: 0.28, b: 0.63, a: 1}
   health: 1
   speed: 1
   damage: 1

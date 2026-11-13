@@ -72,7 +72,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         if (enemyRenderer != null)
         {
             enemyRenderer.GetPropertyBlock(propertyBlock);
-            propertyBlock.SetColor("_Color", type.color);
+            propertyBlock.SetColor("_BaseColor", type.color);
             enemyRenderer.SetPropertyBlock(propertyBlock);
 
             enemyRenderer.transform.localScale = Vector3.one * type.scale;
