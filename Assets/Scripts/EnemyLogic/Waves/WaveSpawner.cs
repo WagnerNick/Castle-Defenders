@@ -58,7 +58,7 @@ public class WaveSpawner : MonoBehaviour
 
         for (int i = 0; i < group.count; i++)
         {
-            SpawnEnemy(group.enemyType);
+            SpawnEnemy(group.enemyType, group.path);
             yield return new WaitForSeconds(group.interval);
         }
     }
@@ -74,9 +74,10 @@ public class WaveSpawner : MonoBehaviour
         return max;
     }
 
-    void SpawnEnemy(EnemyTypeSO type)
+    void SpawnEnemy(EnemyTypeSO type, PathDataSO path)
     {
         Enemy enemy = EnemyPool.Instance.Get();
+        enemy.path = path;
         enemy.GetComponent<EnemyHealth>().SetInitialType(type);
         enemy.gameObject.SetActive(true);
     }

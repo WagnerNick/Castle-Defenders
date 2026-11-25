@@ -16,50 +16,60 @@ MonoBehaviour:
   - label: Wave 1
     groups:
     - enemyType: {fileID: 11400000, guid: 5cb612477bbf6cd4a962c12877de5840, type: 2}
+      path: {fileID: 11400000, guid: f58a23ee28711964e93523af03202567, type: 2}
       count: 20
       startDelay: 0
       interval: 1
   - label: Wave 2
     groups:
     - enemyType: {fileID: 11400000, guid: 5cb612477bbf6cd4a962c12877de5840, type: 2}
+      path: {fileID: 11400000, guid: f58a23ee28711964e93523af03202567, type: 2}
       count: 12
       startDelay: 0
       interval: 0.9
     - enemyType: {fileID: 11400000, guid: f7e7973dd5683fc49b02a1e1afc7c4be, type: 2}
+      path: {fileID: 11400000, guid: f58a23ee28711964e93523af03202567, type: 2}
       count: 8
       startDelay: 11
       interval: 0.9
   - label: Wave 3
     groups:
     - enemyType: {fileID: 11400000, guid: f7e7973dd5683fc49b02a1e1afc7c4be, type: 2}
+      path: {fileID: 11400000, guid: f58a23ee28711964e93523af03202567, type: 2}
       count: 12
       startDelay: 0
       interval: 0.85
     - enemyType: {fileID: 11400000, guid: d67a867c0659a9b408006e810aaceaef, type: 2}
+      path: {fileID: 11400000, guid: f58a23ee28711964e93523af03202567, type: 2}
       count: 8
       startDelay: 10
       interval: 0.8
   - label: Wave 4
     groups:
     - enemyType: {fileID: 11400000, guid: d67a867c0659a9b408006e810aaceaef, type: 2}
+      path: {fileID: 11400000, guid: f58a23ee28711964e93523af03202567, type: 2}
       count: 12
       startDelay: 0
       interval: 0.8
     - enemyType: {fileID: 11400000, guid: eb2a81eb3de833442be81fe5bbc70c2d, type: 2}
+      path: {fileID: 11400000, guid: f58a23ee28711964e93523af03202567, type: 2}
       count: 8
       startDelay: 10
       interval: 0.75
   - label: Wave 5
     groups:
     - enemyType: {fileID: 11400000, guid: d67a867c0659a9b408006e810aaceaef, type: 2}
+      path: {fileID: 11400000, guid: f58a23ee28711964e93523af03202567, type: 2}
       count: 8
       startDelay: 0
       interval: 0.75
     - enemyType: {fileID: 11400000, guid: eb2a81eb3de833442be81fe5bbc70c2d, type: 2}
+      path: {fileID: 11400000, guid: f58a23ee28711964e93523af03202567, type: 2}
       count: 10
       startDelay: 6
       interval: 0.7
     - enemyType: {fileID: 11400000, guid: cae8edfd17824424e99d28946fc0117c, type: 2}
+      path: {fileID: 11400000, guid: f58a23ee28711964e93523af03202567, type: 2}
       count: 8
       startDelay: 13
       interval: 0.75

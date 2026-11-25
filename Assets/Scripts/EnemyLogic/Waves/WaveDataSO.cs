@@ -18,6 +18,7 @@ public class WaveDef
 public class GroupDef
 {
     public EnemyTypeSO enemyType;
+    public PathDataSO path;
     public int count;
     public float startDelay;
     public float interval;

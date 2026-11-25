@@ -6,8 +6,8 @@ public class PlacementSystem : MonoBehaviour
 {
     public static PlacementSystem Instance;
 
+    [SerializeField] private List<PathDataSO> pathData;
     [SerializeField] private Grid grid;
-    [SerializeField] private PathDataSO pathData;
     [SerializeField] private ObjectDatabaseSO database;
     [SerializeField] private GameObject gridVisual;
     [SerializeField] private PreviewSystem preview;

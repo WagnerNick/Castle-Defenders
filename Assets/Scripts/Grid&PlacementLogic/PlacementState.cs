@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlacementState : IBuildingState
@@ -9,7 +10,7 @@ public class PlacementState : IBuildingState
     ObjectDatabaseSO database;
     GridData powerData;
     GridData towerData;
-    PathDataSO pathData;
+    List<PathDataSO> pathData;
     ObjectPlacer objectPlacer;
 
     public PlacementState(int iD,
@@ -18,7 +19,7 @@ public class PlacementState : IBuildingState
                           ObjectDatabaseSO database,
                           GridData powerData,
                           GridData towerData,
-                          PathDataSO pathData,
+                          List<PathDataSO> pathData,
                           ObjectPlacer objectPlacer)
     {
         ID = iD;
@@ -72,15 +73,18 @@ public class PlacementState : IBuildingState
         if (!selectedData.CanPlaceObjectAt(gridPos, size))
             return false;
 
-        if (pathData != null && pathData.cell != null)
+        if (pathData != null)
         {
             for (int x = 0; x < size.x; x++)
             {
                 for (int y = 0; y < size.y; y++)
                 {
                     Vector3Int pos = gridPos + new Vector3Int(x, 0, y);
-                    if (pathData.cell.Contains(pos))
-                        return false;
+                    foreach (PathDataSO path in pathData)
+                    {
+                        if (path != null && path.cell != null && path.cell.Contains(pos))
+                            return false;
+                    }
                 }
             }
         }
