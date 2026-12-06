@@ -10,19 +10,21 @@ public class ArrowAttackSO : AttackSO
 
     public override void Attack(Tower tower)
     {
+        if (tower.Target == null) return;
+
         Enemy enemy = tower.Target.GetComponentInParent<Enemy>();
         if (enemy == null) return;
 
         Projectile arrow = ProjectilePool.Instance.Get();
 
-        Vector3 aimPoint = tower.PredictEnemyPosition(enemy, tower.FirePoint.position, tower.RuntimeProjSpeed);
+        Vector3 aimPoint = tower.PredictEnemyPosition(enemy, tower.FirePoint.position, speed);
         Vector3 dir = (aimPoint - tower.FirePoint.position);
         dir.y = 0f;
         dir.Normalize();
 
         tower.RotationPoint.rotation = Quaternion.LookRotation(dir);
         arrow.transform.SetPositionAndRotation(tower.FirePoint.position, Quaternion.LookRotation(dir));
-        arrow.Setup(dir, tower.RuntimeProjSpeed, tower.RuntimePierce, hitRadius, tower.RuntimeDamage, 0);
+        arrow.Setup(dir, speed, pierce, hitRadius, damage, 0);
         arrow.gameObject.SetActive(true);
     }
 }

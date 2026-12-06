@@ -4,20 +4,28 @@ using UnityEngine;
 public class Projectile : MonoBehaviour
 {
     public float speed;
-    private int currentPierce;
     public float hitRadius;
     public int damage;
     public float slowAmount;
+    public float slowDuration;
+    public float splashRadius;
+    public float splashDamageMultiplier = 1f;
 
+    private int currentPierce;
     private Vector3 direction;
     private List<Enemy> hitEnemies = new List<Enemy>();
 
-    public void Setup(Vector3 dir, float speed, int pierce, float hitRadius, int damage, float slowAmount)
+    public void Setup(Vector3 dir, float speed, int pierce, float hitRadius, int damage, float slowAmount = 0f,
+                      float splashRadius = 0f, float splashDamageMultiplier = 1f, float slowDuration = 0f)
     {
         this.speed = speed;
         this.hitRadius = hitRadius;
         this.damage = damage;
         this.slowAmount = slowAmount;
+        this.slowDuration = slowDuration;
+        this.splashRadius = splashRadius;
+        this.splashDamageMultiplier = splashDamageMultiplier;
+
         currentPierce = pierce;
         direction = dir.normalized;
         transform.forward = direction;
@@ -49,11 +57,43 @@ public class Projectile : MonoBehaviour
     {
         hitEnemies.Add(enemy);
 
-        enemy.GetComponentInParent<IDamageable>()?.Damage(damage);
+        DamageEnemy(enemy, damage);
+        SlowEnemy(enemy);
+
+        if (splashRadius > 0f)
+            Explode(enemy.center.position);
 
         currentPierce--;
         if (currentPierce <= 0)
             ProjectilePool.Instance.ReturnToPool(this);
+    }
+
+    // Splash hits everything inside splashRadius except enemies this projectile has already hit,
+    // so a bomb never damages its direct target twice.
+    void Explode(Vector3 center)
+    {
+        int splashDamage = Mathf.Max(1, Mathf.RoundToInt(damage * splashDamageMultiplier));
+
+        foreach (Enemy enemy in EnemyGrid.Instance.GetNearbyEnemies(center))
+        {
+            if (hitEnemies.Contains(enemy)) continue;
+            if (Vector3.Distance(enemy.center.position, center) > splashRadius) continue;
+
+            hitEnemies.Add(enemy);
+            DamageEnemy(enemy, splashDamage);
+            SlowEnemy(enemy);
+        }
+    }
+
+    void DamageEnemy(Enemy enemy, int amount)
+    {
+        enemy.GetComponentInParent<IDamageable>()?.Damage(amount);
+    }
+
+    void SlowEnemy(Enemy enemy)
+    {
+        if (slowAmount <= 0f) return;
+        enemy.ApplySlow(slowAmount, slowDuration);
     }
 
     bool IsOutsideCameraView()

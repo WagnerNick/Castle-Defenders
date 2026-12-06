@@ -18,3 +18,13 @@ MonoBehaviour:
     <Cost>k__BackingField: 200
     <Size>k__BackingField: {x: 1, y: 1}
     <Prefab>k__BackingField: {fileID: 627185248836118543, guid: f77b30faaa420e34cb182a1c9afc9708, type: 3}
+  - <Name>k__BackingField: Mage
+    <ID>k__BackingField: 2
+    <Cost>k__BackingField: 250
+    <Size>k__BackingField: {x: 1, y: 1}
+    <Prefab>k__BackingField: {fileID: 627185248836118543, guid: 57c3e912b4a6d08f1e3b7c5a9042d6b8, type: 3}
+  - <Name>k__BackingField: Bomb
+    <ID>k__BackingField: 3
+    <Cost>k__BackingField: 350
+    <Size>k__BackingField: {x: 1, y: 1}
+    <Prefab>k__BackingField: {fileID: 627185248836118543, guid: 0a8d3f61e5c2b479d6f8143a70b9e5c2, type: 3}

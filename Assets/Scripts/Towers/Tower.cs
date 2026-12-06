@@ -21,57 +21,67 @@ public class Tower : MonoBehaviour
 
     public float Range { get; private set; }
     public float FireRate { get; private set; }
-    public int RuntimeDamage { get; private set; }
-    public int RuntimePierce { get; private set; }
-    public float RuntimeProjSpeed { get; private set; }
-    public float RuntimeSlowAmount { get; private set; }
     private TargetMode runtimeTargetMode;
-
 
     public TargetMode TargetMode => runtimeTargetMode;
 
     private float fireCountdown;
-    private bool isInfiniteRange;
     private int value;
-
 
     private void Awake()
     {
+        // Range is resolved in Awake, not Start, because the placement preview instantiates this
+        // prefab and disables the Tower behaviour before Start ever runs - TowerRangeDisplay is
+        // left enabled and still needs a valid Range to draw the preview circle.
+        if (data == null)
+        {
+            Debug.LogError($"{name}: no TowerDataSO assigned.", this);
+            enabled = false;
+            return;
+        }
+
         Range = data.range;
     }
 
     private void Start()
     {
-        value = data.cost;
-        FireRate = data.fireRate;
-        RuntimeDamage = data.attack.damage;
-        runtimeTargetMode = data.targetMode;
-
-        if (data.attack is ArrowAttackSO Arrow)
+        if (data.attack == null)
         {
-            RuntimePierce = Arrow.pierce;
-            RuntimeProjSpeed = Arrow.speed;
+            Debug.LogError($"{name}: TowerDataSO '{data.name}' has no AttackSO assigned.", this);
+            enabled = false;
+            return;
         }
 
-        //isInfiniteRange = data.attack is IInfiniteRange;
+        if (data.fireRate <= 0f)
+        {
+            Debug.LogError($"{name}: TowerDataSO '{data.name}' has fireRate <= 0.", this);
+            enabled = false;
+            return;
+        }
+
+        value = data.cost;
+        FireRate = data.fireRate;
+        runtimeTargetMode = data.targetMode;
 
         fireCountdown = Random.Range(0f, 1f / FireRate);
-        InvokeRepeating("UpdateTarget", 0f, 0.25f);
+        InvokeRepeating(nameof(UpdateTarget), 0f, 0.25f);
     }
 
     private void Update()
     {
         fireCountdown -= Time.deltaTime;
 
-        if (fireCountdown <= 0f)
-        {
-            bool canFire = isInfiniteRange || (Target != null && Target.gameObject.activeInHierarchy);
-            if (canFire)
-            {
-                data.attack.Attack(this);
-                fireCountdown = 1f / FireRate;
-            }
-        }
+        if (fireCountdown > 0f) return;
+
+        // Attacks that don't rely on a single target (auras, ground effects) fire on their
+        // cooldown regardless; everything else needs a live target.
+        bool canFire = !data.attack.RequiresTarget
+                       || (Target != null && Target.gameObject.activeInHierarchy);
+
+        if (!canFire) return;
+
+        data.attack.Attack(this);
+        fireCountdown = 1f / FireRate;
     }
 
     public void Init(Vector3Int gridPos, int index)
@@ -93,6 +103,8 @@ public class Tower : MonoBehaviour
 
     void UpdateTarget()
     {
+        if (!data.attack.RequiresTarget) return;
+
         var enemies = EnemyGrid.Instance.GetNearbyEnemies(transform.position);
         Target = GetTarget(enemies);
     }
@@ -105,12 +117,12 @@ public class Tower : MonoBehaviour
         foreach (Enemy enemy in enemies)
         {
             float dist = Vector3.Distance(firePoint.position, enemy.center.position);
-            if (!isInfiniteRange && dist > Range) continue;
+            if (dist > Range) continue;
 
-            switch (data.targetMode)
+            switch (runtimeTargetMode)
             {
                 case TargetMode.First:
-                    if (enemy.pathProgress > bestValue)
+                    if (bestEnemy == null || enemy.pathProgress > bestValue)
                     { bestValue = enemy.pathProgress; bestEnemy = enemy; }
                     break;
                 case TargetMode.Last:
@@ -137,7 +149,7 @@ public class Tower : MonoBehaviour
         {
             float dist = Vector3.Distance(firePos, predicted);
             float travelTime = dist / projectileSpeed;
-            predicted = PredictPathPosition(enemy, enemy.speed * travelTime);
+            predicted = PredictPathPosition(enemy, enemy.CurrentSpeed * travelTime);
         }
         return predicted;
     }
