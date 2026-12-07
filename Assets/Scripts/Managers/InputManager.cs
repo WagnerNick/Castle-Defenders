@@ -46,17 +46,15 @@ public class InputManager : MonoBehaviour
 
     private void HandleTouchClick()
     {
-        if (Touchscreen.current != null)
+        if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasReleasedThisFrame)
         {
-            var touch = Touchscreen.current.primaryTouch;
-
-            if (touch.press.wasReleasedThisFrame)
-                OnClick?.Invoke();
+            OnClick?.Invoke();
+            return;
         }
-        else
+
+        if (clickAction.WasPressedThisFrame() && clickAction.activeControl?.device is not Touchscreen)
         {
-            if (clickAction.WasPressedThisFrame())
-                OnClick?.Invoke();
+            OnClick?.Invoke();
         }
     }
 
