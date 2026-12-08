@@ -46,5 +46,17 @@ public class GameManager : MonoBehaviour
         gameIsEnded = true;
         victoryUI.SetActive(true);
         InputManager.Instance.menuOpen = true;
+
+        switch (SceneManager.GetActiveScene().buildIndex)
+        {
+            case 1:
+                UnlockManager.Instance.level2Unlocked = true;
+                break;
+            case 2:
+                UnlockManager.Instance.level3Unlocked = true;
+                break;
+            default:
+                break;
+        }
     }
 }
