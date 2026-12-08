@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour, IDamageable
 {
-    [SerializeField] private MeshRenderer enemyRenderer;
+    [SerializeField] private Renderer enemyRenderer;
+    [SerializeField] private int colorMaterialIndex = 0;
 
     private EnemyTypeSO initialType;
     private EnemyTypeSO currentType;
@@ -71,9 +72,9 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
         if (enemyRenderer != null)
         {
-            enemyRenderer.GetPropertyBlock(propertyBlock);
+            enemyRenderer.GetPropertyBlock(propertyBlock, colorMaterialIndex);
             propertyBlock.SetColor("_BaseColor", type.color);
-            enemyRenderer.SetPropertyBlock(propertyBlock);
+            enemyRenderer.SetPropertyBlock(propertyBlock, colorMaterialIndex);
 
             enemyRenderer.transform.localScale = Vector3.one * type.scale;
         }

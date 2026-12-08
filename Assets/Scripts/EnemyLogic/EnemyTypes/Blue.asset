@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Blue
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTypeSO
   enemyName: Blue
-  color: {r: 0.16, g: 0.45, b: 1, a: 1}
+  color: {r: 0.32941177, g: 0.5019608, b: 0.8, a: 1}
   health: 1
   speed: 1
   damage: 2

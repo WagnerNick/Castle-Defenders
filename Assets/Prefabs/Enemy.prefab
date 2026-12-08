@@ -179,7 +179,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea9e48e5d8830f24f8f9e3f2be0c1a1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  enemyRenderer: {fileID: 218187155016225060}
+  enemyRenderer: {fileID: 2515323040695948716}
+  colorMaterialIndex: 0
 --- !u!1 &6031312385087700811
 GameObject:
   m_ObjectHideFlags: 0
@@ -253,15 +254,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6010487397976574184, guid: da98780e533fe794aa83fa27bbfddf57, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0.96524495
       objectReference: {fileID: 0}
     - target: {fileID: 6010487397976574184, guid: da98780e533fe794aa83fa27bbfddf57, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: 0.26134688
       objectReference: {fileID: 0}
     - target: {fileID: 6010487397976574184, guid: da98780e533fe794aa83fa27bbfddf57, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: -30.3
       objectReference: {fileID: 0}
     - target: {fileID: 6010487397976574184, guid: da98780e533fe794aa83fa27bbfddf57, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -280,6 +281,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: da98780e533fe794aa83fa27bbfddf57, type: 3}
+--- !u!23 &2515323040695948716 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4837612212367717255, guid: da98780e533fe794aa83fa27bbfddf57, type: 3}
+  m_PrefabInstance: {fileID: 7046618666549208619}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3648782277549649603 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6010487397976574184, guid: da98780e533fe794aa83fa27bbfddf57, type: 3}
