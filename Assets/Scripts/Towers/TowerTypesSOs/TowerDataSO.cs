@@ -9,6 +9,8 @@ public class TowerDataSO : ScriptableObject
     public string towerName;
     public int cost;
 
+    public string description;
+
     [Header("Stats")]
     public float range = 15f;
     public float fireRate = 1f;

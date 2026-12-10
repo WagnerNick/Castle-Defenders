@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerDataSO
   towerName: Archer
   cost: 200
+  description: Basic tower, shots piece through 1 enemy
   range: 2.5
   fireRate: 1
   targetMode: 0

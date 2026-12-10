@@ -6,15 +6,18 @@ public class TowerUI : MonoBehaviour
 {
     public static TowerUI Instance;
 
-    [SerializeField] private GameObject panel;
+    [SerializeField] private GameObject optionsPanel;
+    [SerializeField] private GameObject infoPanel;
     [SerializeField] private TMP_Dropdown targetDropdown;
+    [SerializeField] private TMP_Text cost;
+    [SerializeField] private TMP_Text description;
 
     public Tower CurrentTower { get; private set; }
 
     void Awake()
     {
         Instance = this;
-        panel.SetActive(false);
+        optionsPanel.SetActive(false);
 
         targetDropdown.ClearOptions();
         targetDropdown.AddOptions(new List<string>
@@ -24,18 +27,30 @@ public class TowerUI : MonoBehaviour
         targetDropdown.onValueChanged.AddListener(OnTargetModeChanged);
     }
 
-    public void Show(Tower tower)
+    public void OptionShow(Tower tower)
     {
         CurrentTower = tower;
-        panel.SetActive(true);
+        optionsPanel.SetActive(true);
 
         targetDropdown.SetValueWithoutNotify((int)tower.TargetMode);
     }
 
-    public void Hide()
+    public void OptionHide()
     {
-        panel.SetActive(false);
+        optionsPanel.SetActive(false);
         CurrentTower = null;
+    }
+
+    public void InfoShow(TowerDataSO data)
+    {
+        cost.text = $"Cost: {data.cost}";
+        description.text = data.description;
+        infoPanel.SetActive(true);
+    }
+
+    public void InfoHide()
+    {
+        infoPanel.SetActive(false);
     }
 
     void OnTargetModeChanged(int index)
@@ -46,6 +61,6 @@ public class TowerUI : MonoBehaviour
     public void SellButton()
     {
         CurrentTower?.Sell();
-        Hide();
+        OptionHide();
     }
 }

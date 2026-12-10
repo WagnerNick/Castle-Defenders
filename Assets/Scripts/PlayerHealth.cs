@@ -17,13 +17,13 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     {
         health = startHealth;
 
-        hpTxt.text = "H:" + health.ToString();
+        hpTxt.text = "HP:" + health.ToString();
     }
 
     public void Damage(float damageAmount)
     {
         health -= Mathf.RoundToInt(damageAmount);
-        hpTxt.text = "H:" + health.ToString();
+        hpTxt.text = "HP:" + health.ToString();
 
         if (health <= 0)
         {
@@ -35,6 +35,6 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     public void Heal(float healAmount)
     {
         health += Mathf.RoundToInt(healAmount);
-        hpTxt.text = "H:" + health.ToString();
+        hpTxt.text = "HP:" + health.ToString();
     }
 }

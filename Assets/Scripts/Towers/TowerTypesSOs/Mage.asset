@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerDataSO
   towerName: Mage
   cost: 250
+  description: Supporting tower, slower fire rate but shots slow enemies
   range: 3
   fireRate: 0.8
   targetMode: 0

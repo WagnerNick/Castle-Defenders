@@ -82,6 +82,7 @@ public class PlacementSystem : MonoBehaviour
         InputManager.Instance.OnCancel -= StopPlacement;
         lastDetectedPos = Vector3Int.zero;
         buildingState = null;
+        TowerUI.Instance.InfoHide();
     }
 
     private void Update()

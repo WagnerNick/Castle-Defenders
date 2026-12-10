@@ -53,13 +53,13 @@ public class TowerSelector : MonoBehaviour
     {
         selectedTower = tower;
         rangeDisplay.SetVisible(true);
-        TowerUI.Instance.Show(tower);
+        TowerUI.Instance.OptionShow(tower);
     }
 
     public void Deselect()
     {
         if (selectedTower == null) return;
         selectedTower = null;
-        TowerUI.Instance.Hide();
+        TowerUI.Instance.OptionHide();
     }
 }

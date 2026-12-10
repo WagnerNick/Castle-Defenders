@@ -15,12 +15,12 @@ public class PlayerMoney : MonoBehaviour
     {
         money = startMoney;
 
-        moneyTxt.text = "M:" + money.ToString();
+        moneyTxt.text = "$:" + money.ToString();
     }
 
     public void ChangeMoney(int changeAmount, bool add)
     {
         money = add ? money + changeAmount : money - changeAmount;
-        moneyTxt.text = "M:" + money.ToString();
+        moneyTxt.text = "$:" + money.ToString();
     }
 }
