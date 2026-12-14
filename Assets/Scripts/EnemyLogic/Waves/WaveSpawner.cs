@@ -2,15 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class WaveSpawner : MonoBehaviour
 {
     [SerializeField] private WaveDataSO waveData;
     [SerializeField] private TMP_Text roundCounter;
     [SerializeField] private TMP_Text endRound;
+    [SerializeField] private GameObject playButton;
+    [SerializeField] private GameObject speedUpButton;
 
     private int waveIndex = 0;
-    private bool spawning = false;
+    private bool spawning = true;
 
     private void Update()
     {
@@ -30,6 +33,13 @@ public class WaveSpawner : MonoBehaviour
         }
     }
 
+    public void Play()
+    {
+        playButton.SetActive(false);
+        speedUpButton.SetActive(true);
+        spawning = false;
+    }
+
     IEnumerator SpawnWave(WaveDef wave)
     {
         spawning = true;
@@ -47,7 +57,7 @@ public class WaveSpawner : MonoBehaviour
             yield break;
         }
 
-        PlayerMoney.Instance.ChangeMoney(100 + waveIndex, true);
+        PlayerMoney.Instance.ChangeMoney(150 + waveIndex, true);
 
         spawning = false;
     }

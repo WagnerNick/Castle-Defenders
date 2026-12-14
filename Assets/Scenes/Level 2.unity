@@ -19565,6 +19565,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 561982743513736582, guid: 886af2abed9f6be44afbbe29b435f7c1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1836334043}
+    - target: {fileID: 561982743513736582, guid: 886af2abed9f6be44afbbe29b435f7c1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: NextLevel
+      objectReference: {fileID: 0}
     - target: {fileID: 1000849625613168719, guid: 886af2abed9f6be44afbbe29b435f7c1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -19629,6 +19637,22 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: MainMenu
       objectReference: {fileID: 0}
+    - target: {fileID: 3560739970347410712, guid: 886af2abed9f6be44afbbe29b435f7c1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1442626899}
+    - target: {fileID: 3560739970347410712, guid: 886af2abed9f6be44afbbe29b435f7c1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Play
+      objectReference: {fileID: 0}
+    - target: {fileID: 3560739970347410712, guid: 886af2abed9f6be44afbbe29b435f7c1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: WaveSpawner, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3706076183867424034, guid: 886af2abed9f6be44afbbe29b435f7c1, type: 3}
+      propertyPath: m_text
+      value: Medium cleared, hard unlocked
+      objectReference: {fileID: 0}
     - target: {fileID: 4750796988722759156, guid: 886af2abed9f6be44afbbe29b435f7c1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -19652,6 +19676,10 @@ PrefabInstance:
     - target: {fileID: 6339778229591142528, guid: 886af2abed9f6be44afbbe29b435f7c1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: StopPlacement
+      objectReference: {fileID: 0}
+    - target: {fileID: 6578038399036559924, guid: 886af2abed9f6be44afbbe29b435f7c1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7050485340112126717, guid: 886af2abed9f6be44afbbe29b435f7c1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -25807,6 +25835,16 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1299228465}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1306049177 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4336064960186159894, guid: 886af2abed9f6be44afbbe29b435f7c1, type: 3}
+  m_PrefabInstance: {fileID: 974841504}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1306049178 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3726534471614963361, guid: 886af2abed9f6be44afbbe29b435f7c1, type: 3}
+  m_PrefabInstance: {fileID: 974841504}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1310091802
 GameObject:
   m_ObjectHideFlags: 0
@@ -28798,6 +28836,8 @@ MonoBehaviour:
   waveData: {fileID: 11400000, guid: 21ddd70cf4b8110479324188a967dbb7, type: 2}
   roundCounter: {fileID: 974841507}
   endRound: {fileID: 974841506}
+  playButton: {fileID: 1306049178}
+  speedUpButton: {fileID: 1306049177}
 --- !u!114 &1442626900
 MonoBehaviour:
   m_ObjectHideFlags: 0

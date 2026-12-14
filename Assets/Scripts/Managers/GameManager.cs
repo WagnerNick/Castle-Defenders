@@ -41,6 +41,13 @@ public class GameManager : MonoBehaviour
         InputManager.Instance.menuOpen = true;
     }
 
+    public void NextLevel()
+    {
+        Time.timeScale = 1.0f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        InputManager.Instance.menuOpen = false;
+    }
+
     public void Victory()
     {
         gameIsEnded = true;

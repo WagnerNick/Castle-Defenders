@@ -91,9 +91,9 @@ public class PlacementSystem : MonoBehaviour
         Vector3 mousePos = InputManager.Instance.GetMapPos();
         Vector3Int gridPos = grid.WorldToCell(mousePos);
 
+        buildingState.UpdateState(gridPos);
         if (lastDetectedPos != gridPos)
         {
-            buildingState.UpdateState(gridPos);
             lastDetectedPos = gridPos;
         }
     }
