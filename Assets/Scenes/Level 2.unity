@@ -19565,6 +19565,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 437367626565829553, guid: 886af2abed9f6be44afbbe29b435f7c1, type: 3}
+      propertyPath: m_text
+      value: 1/8
+      objectReference: {fileID: 0}
     - target: {fileID: 561982743513736582, guid: 886af2abed9f6be44afbbe29b435f7c1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
